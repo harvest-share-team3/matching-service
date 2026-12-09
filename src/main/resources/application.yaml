@@ -17,6 +17,22 @@ spring:
     port: 5672
     username: user
     password: password
+  mvc:
+    problemdetails:
+      enabled: true
+  cloud:
+    function:
+      definition: offerPosted
+    stream:
+      output-bindings: offerMatched;notificationRequested
+      bindings:
+        offerPosted-in-0:
+          destination: offer-posted
+          group: matching-service
+        offerMatched-out-0:
+          destination: offer-matched
+        notificationRequested-out-0:
+          destination: notification-requested
   security:
     oauth2:
       resourceserver:
@@ -32,3 +48,6 @@ management:
     health:
       probes:
         enabled: true
+
+matching:
+  strategy: best-fit
