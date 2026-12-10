@@ -12,4 +12,9 @@ public class MatchingErrors {
     ProblemDetail notFound(OfferNotFoundException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
     }
+
+    @ExceptionHandler(ShelterNotFoundException.class)
+    ProblemDetail notFound(ShelterNotFoundException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
 }

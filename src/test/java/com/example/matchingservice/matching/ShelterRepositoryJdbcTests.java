@@ -82,4 +82,23 @@ class ShelterRepositoryJdbcTests {
     void whenNothingFitsThenEmpty() {
         assertThat(repository.eligible("frozen", 60, NOON)).isEmpty();
     }
+
+    @Test
+    void whenAccountKnownThenShelterFound() {
+        assertThat(repository.findByAccount("downtown")).map(Shelter::name).contains("Downtown Kitchen");
+        assertThat(repository.findByAccount("nobody")).isEmpty();
+    }
+
+    @Test
+    void whenShelterCanStoreAndDoesNotRestrictThenAccepts() {
+        assertThat(repository.accepts(2L, "bakery")).isTrue();
+        assertThat(repository.accepts(2L, "dairy")).isTrue();
+    }
+
+    @Test
+    void whenShelterRestrictsOrCannotStoreThenRejects() {
+        assertThat(repository.accepts(2L, "meat")).isFalse();
+        assertThat(repository.accepts(3L, "dairy")).isFalse();
+        assertThat(repository.accepts(2L, "frozen")).isFalse();
+    }
 }

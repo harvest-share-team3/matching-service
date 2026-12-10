@@ -58,6 +58,11 @@ public class MatchingService {
         }
     }
 
+    public Eligibility eligibility(String account, String category) {
+        var shelter = shelters.findByAccount(account).orElseThrow(() -> new ShelterNotFoundException(account));
+        return new Eligibility(account, category, shelters.accepts(shelter.id(), category));
+    }
+
     public OfferMatches matches(long offerId) {
         return matches.find(offerId).orElseThrow(() -> new OfferNotFoundException(offerId));
     }
