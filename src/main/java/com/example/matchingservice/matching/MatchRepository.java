@@ -45,6 +45,7 @@ public class MatchRepository {
     }
 
     public Optional<OfferMatches> find(long offerId) {
+        var shelters = shelters(offerId);
         return jdbc.sql("SELECT offer_id, title, quantity, category, good_until FROM offer WHERE offer_id = :offerId")
                 .param("offerId", offerId)
                 .query((rs, row) -> new OfferMatches(
@@ -53,7 +54,7 @@ public class MatchRepository {
                         rs.getInt("quantity"),
                         rs.getString("category"),
                         rs.getTimestamp("good_until").toInstant(),
-                        shelters(offerId)))
+                        shelters))
                 .optional();
     }
 

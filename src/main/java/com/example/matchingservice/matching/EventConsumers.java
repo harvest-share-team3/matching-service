@@ -10,6 +10,6 @@ public class EventConsumers {
 
     @Bean
     Consumer<OfferPosted> offerPosted(MatchingService service) {
-        return service::match;
+        return offer -> service.match(offer);
     }
 }

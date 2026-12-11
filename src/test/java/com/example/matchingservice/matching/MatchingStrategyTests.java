@@ -2,6 +2,7 @@ package com.example.matchingservice.matching;
 
 import java.time.Instant;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
@@ -48,16 +49,28 @@ class MatchingStrategyTests {
     void whenTwentySimulatedOffersThenBestFitNotifiesFewerSheltersWithoutLosingOffers() {
         var shelters = List.of(SMALL, MEDIUM, LATE, LARGE);
         var random = new Random(466);
-        int broadcastNotified = 0, broadcastMatched = 0, bestFitNotified = 0, bestFitMatched = 0;
+        int broadcastNotified = 0;
+        int broadcastMatched = 0;
+        int bestFitNotified = 0;
+        int bestFitMatched = 0;
         for (int i = 0; i < 20; i++) {
             var offer = offer(1 + random.nextInt(50));
-            var eligible = shelters.stream().filter(s -> s.capacity() >= offer.quantity()).toList();
+            var eligible = new ArrayList<Shelter>();
+            for (var shelter : shelters) {
+                if (shelter.capacity() >= offer.quantity()) {
+                    eligible.add(shelter);
+                }
+            }
             var broadcast = new BroadcastStrategy().choose(offer, eligible);
             var bestFit = new BestFitStrategy().choose(offer, eligible);
             broadcastNotified += broadcast.size();
             bestFitNotified += bestFit.size();
-            if (!broadcast.isEmpty()) broadcastMatched++;
-            if (!bestFit.isEmpty()) bestFitMatched++;
+            if (!broadcast.isEmpty()) {
+                broadcastMatched++;
+            }
+            if (!bestFit.isEmpty()) {
+                bestFitMatched++;
+            }
         }
         System.out.printf("broadcast: %d offers matched, %d shelters notified%n", broadcastMatched, broadcastNotified);
         System.out.printf("best fit:  %d offers matched, %d shelters notified%n", bestFitMatched, bestFitNotified);
