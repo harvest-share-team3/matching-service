@@ -85,7 +85,7 @@ class ShelterRepositoryJdbcTests {
 
     @Test
     void whenAccountKnownThenShelterFound() {
-        assertThat(repository.findByAccount("downtown")).map(Shelter::name).contains("Downtown Kitchen");
+        assertThat(repository.findByAccount("downtown").get().name()).isEqualTo("Downtown Kitchen");
         assertThat(repository.findByAccount("nobody")).isEmpty();
     }
 
